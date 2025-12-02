@@ -1,0 +1,77 @@
+\chapter{Open Source Intelligence (OSINT)}
+
+\section{What is OSINT?}
+Open Source Intelligence (OSINT) means finding and using information that is already public.\
+Examples include website names (domains), IP addresses, email addresses, social media pages,\
+business records, breach notices, and news articles. OSINT does not require hacking or\
+special access---it relies on open, legal sources.
+
+\section{Why OSINT matters for cybersecurity}
+OSINT helps security teams see what is exposed about a person, company, or system.\
+It can reveal risky services, reused emails, and links between systems. Used well, OSINT\
+adds context to alerts, helps verify threats, and supports practical next steps.
+
+\section{Working safely and legally}
+When using OSINT, follow simple rules:
+\begin{itemize}
+	\item \textbf{Stay in scope:} Only look up targets you are allowed to assess.
+	\item \textbf{Respect privacy:} Avoid collecting more personal data than you need.
+	\item \textbf{Use public sources:} Do not bypass logins or paywalls you do not own.
+	\item \textbf{Record sources:} Note where information came from and when you found it.
+\end{itemize}
+
+\section{Common data types and sources}
+\begin{itemize}
+	\item \textbf{Domains and subdomains:} WHOIS, DNS, certificate logs, search engines.
+	\item \textbf{IP addresses:} IP reputation lists, routing data, passive DNS.
+	\item \textbf{Emails and usernames:} Company sites, social networks, public breach reports.
+	\item \textbf{Infrastructure clues:} CDN records, tracking IDs, shared analytics codes.
+	\item \textbf{Content:} Company blogs, job posts, documentation, press releases.
+\end{itemize}
+
+\section{Tool overview: Maltego in plain terms}
+Maltego turns separate clues into a map of connections (a graph). You add one or more\
+starting items (like a domain) and run small actions called \emph{transforms}. Each transform\
+looks up related data and adds it to the graph. This makes it easy to see relationships.
+
+\section{A simple OSINT workflow}
+\begin{enumerate}
+	\item Define the goal and scope (what you can and cannot check).
+	\item Pick starting points (e.g., the main domain and known emails).
+	\item Collect public data and keep clear notes with timestamps.
+	\item Build a connection graph in Maltego and group related items.
+	\item Prioritize what to verify based on impact and likelihood.
+	\item Summarize findings and suggest practical actions.
+\end{enumerate}
+
+\section{Basic Maltego usage}
+\begin{itemize}
+	\item \textbf{Entities:} Dots on the graph (domains, IPs, emails, companies, people).
+	\item \textbf{Transforms:} Lookups that add related entities (e.g., DNS to IP, email to domain).
+	\item \textbf{Views and filters:} Hide noisy data, highlight important clusters.
+	\item \textbf{Notes and properties:} Attach sources, dates, and short comments to entities.
+\end{itemize}
+
+\section{Limits and common pitfalls}
+\begin{itemize}
+	\item Public data can be old, incomplete, or misleading.
+	\item Shared hosting and CDNs can create false connections.
+	\item Not every link implies control or intent---treat results as leads to verify.
+\end{itemize}
+
+\section{Quick checklist}
+\begin{itemize}
+	\item Clear goal and scope documented.
+	\item Starting entities collected (domain, IP, emails, profiles).
+	\item Graph built with notes and sources.
+	\item Key connections verified from two sources when possible.
+	\item Actionable recommendations written (block, monitor, take down, inform owners).
+\end{itemize}
+
+\section{Glossary}
+\begin{description}
+	\item[OSINT] Public information used for analysis.
+	\item[Entity] A data point in Maltego (e.g., domain, IP, email).
+	\item[Transform] A lookup that finds related entities.
+	\item[Graph] A map showing entities and their connections.
+\end{description}

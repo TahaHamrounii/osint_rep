@@ -1,0 +1,180 @@
+\chapter{How to Install, Use, and Work with Maltego}
+
+\section{What you need}
+Before you start, you will need:
+\begin{itemize}
+	\item A computer running Windows, macOS, or Linux.
+	\item A Maltego account (free Community Edition or a paid license).
+	\item Optional API keys for data sources (you can add these later).
+\end{itemize}
+
+\section{Install Maltego}
+Visit  \url{https://www.maltego.com/downloads/} and download the latest version of Maltego.
+\\ Follow these steps to install it:
+
+\subsection*{Windows}
+\begin{enumerate}
+	\item Go to the Maltego website and download the Windows installer (\texttt{.exe}).
+	\item Run the installer and follow the prompts.
+	\item Launch Maltego from the Start Menu.
+\end{enumerate}
+
+\subsection*{macOS}
+\begin{enumerate}
+	\item Download the macOS image (\texttt{.dmg}).
+	\item Open it and drag Maltego into \texttt{/Applications}.
+	\item Open Maltego from Launchpad (you may need to approve it in Security \& Privacy).
+\end{enumerate}
+
+\subsection*{Linux}
+\begin{enumerate}
+	\item Download the package for your distro (\texttt{.deb} or \texttt{.rpm}).
+	\item Install it using your package manager (e.g., \texttt{sudo dpkg -i maltego.deb}).
+	\item Launch Maltego from your applications menu.
+\end{enumerate}
+
+\begin{figure}[H]
+	\centering
+	\framedincludegraphics[width=0.9\textwidth]{images/chapter1/download.png}
+	\caption{Downloading Maltego from the official website.}
+	\label{fig:maltego-install}
+\end{figure}
+
+\section{First run and setup}
+\begin{enumerate}
+	\item Sign in or create a Maltego account.
+	\item Choose the edition (Community Edition is fine for learning).
+	\item Pick a workspace folder for your graphs (a normal project folder is fine).
+	\item Open the Transform Hub to see available data integrations.
+
+\begin{figure}[H]
+  \centering
+	\framedincludegraphics[width=0.9\textwidth]{images/chapter1/datahub.png}
+  \caption{Welcome screen}
+  \label{fig:maltego-first-run}
+
+\end{figure}
+	\item Install some transform providers (free ones are fine to start).
+\begin{figure}[H]
+  \centering
+	\framedincludegraphics[width=0.75\textwidth]{images/chapter1/install.png}
+  \caption{Installing transform providers from the Transform Hub}
+  \label{fig:maltego-first-run}
+  
+\end{figure}
+
+\end{enumerate}
+
+
+\vspace{1cm}
+\vspace{1cm}
+\vspace{1cm}
+\vspace{1cm}
+
+
+\section{Basic use: build your first graph}
+\begin{enumerate}
+	\item Create a new graph.
+	\begin{figure}[H]
+	\centering
+	\framedincludegraphics[width=0.4\textwidth]{images/chapter1/newg.png}
+	\caption{Creating a new graph in Maltego.}
+	\label{fig:maltego-new-graph}
+\end{figure}
+
+	\item Add a starting entity, such as a \textbf{Domain}, \textbf{IP Address}, or \textbf{Email Address}.
+	
+	\begin{figure}[H]
+	\centering
+	\framedincludegraphics[width=0.8\textwidth]{images/chapter1/person.png}
+	\caption{Adding an Entity (In this case: a Person)}
+	\label{fig:maltego-add-entity}
+	\end{figure}
+
+	\item Double click the entity to set its value (e.g., enter \texttt{name and lastname} for a Person).
+	\begin{figure}[H]
+	\centering
+	\framedincludegraphics[width=0.7\textwidth]{images/chapter1/val.png}
+	\caption{Adding an Entity (In this case: a Person)}
+	\label{fig:maltego-set-value}
+	\end{figure}
+
+
+
+	\item Right\-click the entity to see available \emph{transforms} and run a small set
+	\begin{figure}[H]
+	\centering
+	\framedincludegraphics[width=0.5\textwidth]{images/chapter1/trans.png}
+	\caption{Available transforms}
+	\label{fig:maltego-transforms}
+	\end{figure}
+
+	\item Watch new entities appear and connect --- this is your map of relationships.
+	
+	\begin{figure}[H]
+	\centering
+	\framedincludegraphics[width=0.9\textwidth]{images/chapter1/people.png}
+	\caption{The generated entities after running transforms}
+	\label{fig:maltego-entities}
+	\end{figure}
+
+\end{enumerate}
+
+
+
+\section{Working efficiently}
+\begin{itemize}
+	\item \textbf{Scope first:} Write down what you are allowed to look up.
+	\item \textbf{Start small:} Run a few precise transforms before running large batches.
+	\item \textbf{Group and label:} Use colors, labels, and groups for clarity.
+	\item \textbf{Filter noise:} Hide low\-value items to focus on important clusters.
+	\item \textbf{Keep notes:} Record sources and timestamps to track where data came from.
+\end{itemize}
+
+\section{Common tasks}
+\subsection*{Pivoting to find related items}
+Add an entity, run a transform, then right\-click a new entity to continue. Example: Domain \(\rightarrow\) IP \(\rightarrow\) other domains on the IP.
+
+\subsection*{Cleaning and de\-duplicating}
+Merge duplicates when two entities represent the same real\-world item. Rename entities with clearer labels where it helps.
+
+\subsection*{Layouts and views}
+Try different graph layouts to reveal clusters. Use views to color by type or by property (e.g., \texttt{recent} vs. \texttt{old}).
+
+\section{Export and share}
+\begin{itemize}
+	\item \textbf{Images:} Export the graph as PNG/PDF for quick sharing.
+	\item \textbf{Data tables:} Export entities and links to CSV for spreadsheets.
+	\item \textbf{Graph packages:} Save as MTGX to reopen the full graph later.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\framedincludegraphics[width=0.9\textwidth]{images/chapter1/export.png}
+	\caption{Export dialog for images/CSV/MTGX}
+	\label{fig:maltego-export}
+\end{figure}
+
+\section{Troubleshooting}
+\begin{itemize}
+	\item \textbf{Transforms fail:} Check internet access, API keys, and provider status.
+	\item \textbf{Missing results:} Try another transform or verify the starting entity is valid.
+	\item \textbf{Rate limits:} Slow down or use transforms with cached data.
+	\item \textbf{Performance:} Close unused graphs; keep runs small; save often.
+\end{itemize}
+
+\section{Safety and ethics in plain terms}
+\begin{itemize}
+	\item Only collect what you need and are allowed to use.
+	\item Respect privacy and terms of service.
+	\item Treat findings as leads to verify, not final truth.
+\end{itemize}
+
+\section{Quick checklist}
+\begin{itemize}
+	\item Install and sign in to Maltego.
+	\item Add one or two data sources you trust.
+	\item Start with a simple entity (domain/IP/email).
+	\item Run a few targeted transforms and take notes.
+	\item Export a small report with your key findings and next steps.
+\end{itemize}

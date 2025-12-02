@@ -1,0 +1,25 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Introduction}{1}{}%
+\contentsline {chapter}{\numberline {I}Open Source Intelligence (OSINT)}{2}{}%
+\contentsline {section}{\numberline {1}What is OSINT?}{2}{}%
+\contentsline {section}{\numberline {2}Why OSINT matters for cybersecurity}{2}{}%
+\contentsline {section}{\numberline {3}Working safely and legally}{2}{}%
+\contentsline {section}{\numberline {4}Common data types and sources}{2}{}%
+\contentsline {section}{\numberline {5}Tool overview: Maltego in plain terms}{2}{}%
+\contentsline {section}{\numberline {6}A simple OSINT workflow}{2}{}%
+\contentsline {section}{\numberline {7}Basic Maltego usage}{3}{}%
+\contentsline {section}{\numberline {8}Limits and common pitfalls}{3}{}%
+\contentsline {section}{\numberline {9}Quick checklist}{3}{}%
+\contentsline {section}{\numberline {10}Glossary}{3}{}%
+\contentsline {chapter}{\numberline {II}How to Install, Use, and Work with Maltego}{4}{}%
+\contentsline {section}{\numberline {1}What you need}{4}{}%
+\contentsline {section}{\numberline {2}Install Maltego}{4}{}%
+\contentsline {section}{\numberline {3}First run and setup}{5}{}%
+\contentsline {section}{\numberline {4}Basic use: build your first graph}{6}{}%
+\contentsline {section}{\numberline {5}Working efficiently}{7}{}%
+\contentsline {section}{\numberline {6}Common tasks}{8}{}%
+\contentsline {section}{\numberline {7}Export and share}{8}{}%
+\contentsline {section}{\numberline {8}Troubleshooting}{8}{}%
+\contentsline {section}{\numberline {9}Safety and ethics in plain terms}{8}{}%
+\contentsline {section}{\numberline {10}Quick checklist}{8}{}%
+\contentsline {chapter}{Conclusion}{10}{}%

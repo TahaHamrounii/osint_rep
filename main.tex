@@ -1,0 +1,159 @@
+\documentclass[12pt, a4paper]{report}
+
+% ------------------ Marges & Mise en page ------------------
+\usepackage[a4paper, left=1cm, right=1cm, top=1.5cm, bottom=1.5cm]{geometry}
+\usepackage{setspace} % Interligne
+\usepackage{chngcntr}
+\setstretch{1.05}% Tight newspaper spacing
+\usepackage{parskip} % Espace entre les paragraphes (pas d'indentation)
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0.8em}
+\setcounter{secnumdepth}{4} % x.x.x.x
+\setcounter{tocdepth}{4}
+\renewcommand{\thefigure}{\arabic{figure}}
+\counterwithout{figure}{chapter} % Prevents figure numbering from resetting each chapter
+\renewcommand{\thechapter}{\Roman{chapter}} %chapters have roman numbers
+\renewcommand{\thesection}{\arabic{section}} %removes the I.1
+\renewcommand{\thetable}{\arabic{table}}
+\counterwithout{table}{chapter} % Prevents figure numbering from resetting each chapter
+\setlength{\parindent}{1.5em} 
+\usepackage{array}
+\usepackage{makecell}  % Optional, improves cell formatting
+\renewcommand{\arraystretch}{1.2}  % Optional: improves vertical spacing
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}  % Centered horizontally and vertically
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % left-aligned, vertically centered
+\usepackage{rotating}
+\usepackage{caption}
+% ------------------ Langue & Encodage ------------------
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc} % (inutile avec XeLaTeX ou LuaLaTeX, mais safe avec pdfLaTeX)
+\usepackage{xcolor} % Pour les couleurs
+\usepackage{csquotes} % Guillemets français propres
+% ------------------ Polices & Microtypographie 
+\usepackage[backend=biber,sorting=none]{biblatex}
+\addbibresource{chapters/bibliography/references.bib} % your .bib file
+% Bibliography title uses Times font
+\defbibheading{bibliography}[\refname]{\section*{\normalfont\Large\bfseries #1}}
+%------------------
+\usepackage{lmodern}  % Times-like font for newspaper look
+\usepackage{microtype} % For better typography
+\usepackage{cmap} % Texte copiable dans le PDF
+
+% ------------------ Graphiques & Figures ------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+
+% Define command to convert images to grayscale in PDF
+\usepackage{tikz}
+\usepackage{eso-pic} % For background images
+\newsavebox\GrayImageBox
+\newcommand{\grayscale}[2][]{%
+  \begin{lrbox}{\GrayImageBox}%
+    \includegraphics[#1]{#2}%
+  \end{lrbox}%
+  \begin{tikzpicture}
+    \node[inner sep=0pt,outer sep=0pt] (img) {\usebox{\GrayImageBox}};
+    % Warm tint overlay
+    \begin{scope}[blend mode=multiply]
+      \fill[orange!40!yellow] (img.south west) rectangle (img.north east);
+    \end{scope}
+    % 0.3cm margin black frame
+    \draw[line width=0.3pt] ([xshift=-0.1cm,yshift=-0.1cm]img.south west) rectangle ([xshift=0.1cm,yshift=0.1cm]img.north east);
+  \end{tikzpicture}%
+}
+
+% Framed image helper: adds a thin border with 0.2cm padding around images
+\newcommand{\framedincludegraphics}[2][]{%
+  {\setlength{\fboxsep}{0.2cm}% inner padding between frame and image
+   \setlength{\fboxrule}{0.3pt}% frame line width
+   \fbox{\includegraphics[#1]{#2}}% include image inside framed box
+  }%
+}
+
+% ------------------ Titrage plus joli ------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{\thechapter}{1em}{}
+\titleformat{\section}[hang]{\normalfont\large\bfseries}{\thesection.}{0.5em}{\MakeUppercase}
+\titleformat{\subsection}[hang]{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
+
+% ------------------ En-têtes et pieds de page ------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\textit{OSINT TOOLS : Maltego}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+% Ensure 'plain' pages (title, chapter openings) also show page numbers & header
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[C]{\small\textit{OSINT TOOLS : Maltego}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+  \renewcommand{\footrulewidth}{0pt}%
+}
+% Foot-only page style (no header, keeps centered page number)
+\fancypagestyle{footonly}{%
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\usepackage{lettrine}   % big first letter
+\usepackage{multicol}   % multi-column layout
+\usepackage{paracol}    % unequal column widths (33% / 66%, etc.)
+\setlength{\columnseprule}{0.5pt}
+\setlength{\columnsep}{0.8cm}
+\def\columnseprulecolor{\color{black}}
+% Table of Contents styling
+\usepackage{tocloft}
+\renewcommand{\contentsname}{CONTENTS} % Make title uppercase
+
+\title{
+\normalfont
+\Huge CyberSecurity \\[1ex]
+\large Open Source Intelligence Tools: \\[1ex]
+\Large Maltego \\[1ex]
+}
+\date{2025-2026}
+
+
+
+\begin{document}
+
+% ---- Front matter (unnumbered) ----
+% Add background image to title page with 10% opacity
+\AddToShipoutPictureBG*{%
+  \put(0,0){%
+    \includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false,]{images/cybertrace.png}%
+  }%
+}
+\maketitle\thispagestyle{empty}
+\pagestyle{empty}
+\input{chapters/misc/abstract}\thispagestyle{empty}
+\input{chapters/misc/plan}\thispagestyle{empty}
+\clearpage
+% ---- Start numbered pages from main content ----
+\pagestyle{footonly}% no header for main content, keep page numbers
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{chapters/misc/introduction.tex}
+
+\input{chapters/chapter1/main.tex}
+\input{chapters/chapter2/main.tex}
+
+% Bibliography: no page number, no header/footer
+\clearpage
+\pagestyle{footonly}
+\input{chapters/misc/conclusion.tex}
+\clearpage
+\clearpage
+\pagestyle{empty}\thispagestyle{empty}
+\nocite{*}
+\printbibliography
+
+\end{document}
